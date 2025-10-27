@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="bin_world">
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+
+    <!-- Bin A -->
+    <model name="bin_A"><pose>0 0 0 0 0 0</pose><link name="body">
+      <collision name="col"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose></collision>
+      <visual name="vis"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose>
+        <material><ambient>0.2 0.6 0.9 1</ambient></material></visual>
+    </link></model>
+
+    <!-- Bin B -->
+    <model name="bin_B"><pose>1.0 0 0 0 0 0</pose><link name="body">
+      <collision name="col"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose></collision>
+      <visual name="vis"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose>
+        <material><ambient>0.9 0.7 0.2 1</ambient></material></visual>
+    </link></model>
+
+    <!-- Bin C -->
+    <model name="bin_C"><pose>2.0 0 0 0 0 0</pose><link name="body">
+      <collision name="col"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose></collision>
+      <visual name="vis"><geometry><box><size>0.6 0.4 0.8</size></box></geometry><pose>0 0 0.4 0 0 0</pose>
+        <material><ambient>0.4 0.9 0.4 1</ambient></material></visual>
+    </link></model>
+
+    <!-- Overhead depth camera (downward facing) -->
+    <model name="overhead_depth_cam">
+      <static>true</static>
+      <pose>1.0 0 3.0 0 1.5708 0</pose> <!-- x y z r p y (pitch ~90°) -->
+      <link name="camera_link">
+        <sensor name="depth_camera" type="depth">
+          <update_rate>10</update_rate>
+          <camera>
+            <horizontal_fov>1.1</horizontal_fov>
+            <image><width>640</width><height>480</height><format>R_FLOAT32</format></image>
+            <clip><near>0.2</near><far>10.0</far></clip>
+          </camera>
+          <plugin name="camera_controller" filename="libgazebo_ros_depth_camera.so">
+            <alwaysOn>true</alwaysOn>
+            <updateRate>10.0</updateRate>
+            <cameraName>camera</cameraName>
+            <frameName>camera_link</frameName>
+            <imageTopicName>image_raw</imageTopicName>
+            <depthImageTopicName>image_raw</depthImageTopicName>
+            <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+            <pointCloudTopicName>points</pointCloudTopicName>
+            <outputType>depth</outputType>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

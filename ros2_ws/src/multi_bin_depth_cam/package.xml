@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>multi_bin_depth_cam</name>
+  <version>0.0.1</version>
+  <description>Multi-bin fill estimation from one depth camera</description>
+  <maintainer email="you@example.com">you</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>image_transport</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+</package>
